@@ -1,7 +1,7 @@
 ---
 title: "ECHO: 파티클 필터 센서모델을 곱셈기 없이 FPGA로"
 date: 2026-09-02 18:00:00 +0900
-categories: [Projects, FPGA]
+categories: [Projects, Chip]
 tags: [fpga, verilog, vivado, particle-filter, mcl, cordic, cocotb]
 math: true
 image:

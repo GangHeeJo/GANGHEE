@@ -1,7 +1,7 @@
 ---
 title: "이벤트 카메라 월드 지도 칩: 회전을 되돌려 한 장의 지도로 쌓기"
 date: 2026-11-24 18:00:00 +0900
-categories: [Projects, Chip Design]
+categories: [Projects, Chip]
 tags: [rtl, asic, place-and-route, event-camera, cordic]
 math: true
 image:

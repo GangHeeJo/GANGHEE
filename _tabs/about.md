@@ -26,5 +26,4 @@ order: 4
 | 로봇 | Pick-and-Place 로봇 대회 |
 | 자율주행 | F1TENTH 자율주행 레이싱 동아리 |
 | FPGA | ECHO — 파티클 필터 센서모델 가속기 |
-| 멀티모달 AI | 비디오 프레임 시간순 복원 (Kaggle) |
 | AI 도구 | RoboMemory · YardPilot 등 |

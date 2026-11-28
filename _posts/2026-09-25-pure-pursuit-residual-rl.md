@@ -5,8 +5,8 @@ categories: [Projects, Autonomous Driving]
 tags: [reinforcement-learning, ppo, pure-pursuit, residual-policy, f1tenth, sim-to-real]
 math: true
 image:
-  path: /assets/img/posts/pp-rl/speed-map.png
-  alt: 같은 트랙에서 PP 단독(왼쪽)과 PP + RL(오른쪽)의 주행 속도
+  path: /assets/img/posts/pp-rl/hero.png
+  alt: ×1.3 팻말을 들고 그 코너에서만 살살 가라는 캐릭터
 ---
 
 자율주행 레이싱 차의 제어기는 Pure Pursuit(PP)입니다. 경로를 따라가는 조향과, 곡률에 맞춘 속도를 규칙으로 정합니다. 규칙은 안전하지만 보수적이라, 충분히 더 빨리 달릴 수 있는 구간에서도 같은 기준으로 속도를 줄입니다.
@@ -21,6 +21,9 @@ residual 방식은 기존 제어기를 그대로 두고, 신경망은 그 출력
 
 - **PP가 정하는 것:** 조향 전부, 그리고 기본 속도 프로파일
 - **정책이 정하는 것:** PP의 목표 속도에 곱할 배율 하나 (0.7~1.3)
+
+![PP 위에 속도 배율 하나만 얹는 residual 구조](/assets/img/posts/pp-rl/pprl-residual.png)
+_조향은 전부 PP가 정하고, 정책은 PP 목표 속도에 곱할 배율 하나만 냅니다._
 
 정책 출력 $a \in [-1, 1]$은 배율 $s$로 바뀝니다.
 
@@ -85,6 +88,9 @@ $$
 | 벽까지 최소 거리 | 0.214 m | 0.165~0.176 m |
 
 충돌 없이 랩타임이 약 20% 줄었습니다.
+
+![같은 트랙에서 PP 단독(왼쪽)과 PP + RL(오른쪽)의 주행 속도](/assets/img/posts/pp-rl/speed-map.png)
+_색이 진할수록 빠릅니다._
 
 ![트랙 위치별 속도: PP와 PP + RL](/assets/img/posts/pp-rl/speed-vs-s.png)
 _레이스라인 위치별 속도. RL은 거의 모든 구간에서 PP보다 빠르게 달리고, 회색으로 표시한 충돌 코너에서만 속도를 PP 수준까지 낮춥니다._

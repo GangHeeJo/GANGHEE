@@ -5,8 +5,8 @@ categories: [Projects, FPGA]
 tags: [fpga, verilog, vivado, particle-filter, mcl, cordic, cocotb]
 math: true
 image:
-  path: /assets/img/posts/echo/venn.png
-  alt: ECHO — 로보틱스, FPGA 설계, 고정소수점 알고리즘의 교집합
+  path: /assets/img/posts/echo/hero.png
+  alt: 곱셈기를 FPGA 밖으로 내보내는 캐릭터
 ---
 
 자율주행 레이싱 차는 파티클 필터(MCL)로 자기 위치를 추정합니다. 지도 위에 위치 후보(파티클)를 수백 개 뿌려 두고, 각 후보 위치에서 라이다가 **봤어야 할 거리**와 **실제로 본 거리**를 비교해 그 후보가 얼마나 그럴듯한지 점수를 매깁니다. 이 점수 계산이 위치추정에서 가장 무거운 부분입니다.
@@ -14,6 +14,8 @@ image:
 ECHO는 이 계산 전체를 FPGA 하드웨어로 옮기는 개인 프로젝트입니다. 본 포스트에서는 곱셈기 없이 계산을 하드웨어로 만든 방법, 파티클을 늘려도 메모리가 늘지 않게 만든 과정, 그리고 실제 소프트웨어와 비교한 결과를 다룹니다.
 
 - **코드:** [GangHeeJo/ECHO](https://github.com/GangHeeJo/ECHO)
+
+![ECHO — 로보틱스, FPGA 설계, 고정소수점 알고리즘의 교집합](/assets/img/posts/echo/venn.png){: width="520" }
 - **도구:** Verilog, Icarus Verilog, cocotb, Vivado 2024.1
 - **타깃:** Artix-7 `xc7a35t` (LUT 20,800개, BRAM 50개, DSP 90개), 보드 없이 합성·배치배선까지
 - **기준 규모:** 실제 ZERO 위치추정과 같은 파티클 500개 × 라이다 60빔
@@ -61,6 +63,9 @@ _합성 트랙에서 네 방향의 빔을 쏜 예. 점 하나가 반복 한 번�
 
 해결은 다른 프로젝트에 있었습니다. AI 반도체 대회에서 만든 라운드로빈 중재기를 그대로 가져와, 테이블은 단일 포트 하나로 두고 **여러 파티클이 차례대로 빌려 쓰게** 했습니다.
 
+![듀얼포트 복제와 라운드로빈 중재기 비교](/assets/img/posts/echo/echo-bram-arbiter.png)
+_왼쪽: 듀얼포트로 나눠 쓰려던 설계는 합성에서 테이블이 포트마다 복제됐습니다. 오른쪽: 중재기가 단일 포트 테이블 하나를 PE 8개에 차례로 빌려줍니다._
+
 | 구성 | BRAM | LUT | DSP | 클럭 |
 |---|---|---|---|---|
 | 파티클 1개 | 39 | 6.40% | 0 | 80.8 MHz |
@@ -84,7 +89,7 @@ _왼쪽: 버전별 배치배선 후 타이밍 여유(WNS). 모두 100 MHz 목표
 아래는 최종 설계를 Vivado에서 다시 배치배선해 캡처한 화면입니다. 9/2에 처음 돌린 결과와 수치가 똑같이 나와, 같은 RTL이 같은 결과를 재현한다는 것도 확인했습니다.
 
 ![Vivado 배치배선 결과와 타이밍 요약](/assets/img/posts/echo/vivado-timing.png)
-_최종 설계(`particle_scorer_dgen_oct_arb`)의 배치배선 결과. 아래 타이밍 요약에 WNS −2.716 ns, 실패 경로 501개, "Timing constraints are not met"가 그대로 보입니다._
+_최종 설계(`particle_scorer_dgen_oct_arb`)의 Vivado 타이밍 요약. 배치배선 후 WNS −2.716 ns, 실패 경로 501개, "Timing constraints are not met"가 그대로 보입니다._
 
 ![Vivado 모듈별 자원 사용표](/assets/img/posts/echo/vivado-utilization.png)
 _모듈별 자원 사용. 전체 LUT 14,804개(71%), 레지스터 3,699개, BRAM 39개이며, 8개 스코어러가 LUT를 약 1,800개씩 나눠 쓰고 BRAM은 공유 테이블 하나만 씁니다._
@@ -99,6 +104,9 @@ _왼쪽: PE 8개를 색으로 구분한 실제 배치. 공유 BRAM(네모)이 �
 처음 설계는 Jetson이 빔마다 방향 벡터를 미리 계산해 FPGA로 넘기는 구조였습니다. 그런데 실제 ZERO 프레임(파티클 500개 × 60빔)으로 재 보니, 이 삼각함수 전처리만 Jetson에서 0.782 ms가 걸려 FPGA가 번 시간을 그대로 잡아먹었습니다. 결과적으로 소프트웨어보다 19% 느렸습니다.
 
 그래서 방향 계산을 CORDIC으로 칩 안에 넣었습니다. 이제 Jetson은 파티클마다 위치와 방향 각도만 한 번 보내고 점수만 받으면 됩니다. 프레임당 오가는 데이터도 133 KB에서 4.95 KB로 27배 줄었습니다. 이 과정에서 실제 교착 상태(deadlock) 버그도 하나 찾아 고쳤습니다. 대기 시간이 가변인 상태에서 빔 시작 신호 펄스를 놓치는 문제였습니다.
+
+![방향 계산을 칩 안으로 옮기기 전과 후](/assets/img/posts/echo/echo-direction-onchip.png)
+_위: Jetson이 방향을 계산해 보내던 구조와 칩 안에서 CORDIC으로 계산하는 구조. 아래: 같은 ZERO 프레임(파티클 500개 × 60빔)의 처리 시간._
 
 ## 5. 소프트웨어와의 비교
 

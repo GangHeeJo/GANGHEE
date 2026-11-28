@@ -1,7 +1,7 @@
 ---
 title: "라이다만 보는 PPO 레이싱: 이어서 학습, 가중치 평균, 그리고 평가 설계"
 date: 2026-11-26 18:00:00 +0900
-categories: [Projects, Reinforcement Learning]
+categories: [Projects, Autonomous Driving]
 tags: [reinforcement-learning, ppo, model-soup, fine-tuning, evaluation, robustness, lidar]
 math: true
 mermaid: true

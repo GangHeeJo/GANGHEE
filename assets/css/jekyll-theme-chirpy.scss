@@ -19,3 +19,14 @@
   object-fit: contain;
   background: #fff;
 }
+
+/* 카테고리 페이지 카드의 대표 그림 (_layouts/category.html) */
+#post-list .card-thumb {
+  aspect-ratio: 40 / 21;
+  width: 100%;
+  background: #fff center / contain no-repeat;
+  border-radius: 10px 10px 0 0;
+}
+@media (min-width: 768px) {
+  #post-list .card-thumb { border-radius: 0 10px 10px 0; }
+}

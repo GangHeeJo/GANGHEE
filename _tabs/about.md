@@ -22,4 +22,5 @@ order: 4
 | 반도체 설계 | AI 반도체 회로 설계 경진대회 (Digital) |
 | 로봇 | Pick-and-Place 로봇 대회 |
 | 자율주행 | F1TENTH 자율주행 레이싱 동아리 |
+| 강화학습 | Pure Pursuit 위의 속도 residual RL |
 | FPGA | ECHO — 파티클 필터 센서모델 가속기 |

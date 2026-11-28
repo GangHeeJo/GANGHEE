@@ -9,7 +9,7 @@ tags: [yolo, rf-detr, sam2, multi-view, competition]
 
 - **기간:** 2026.06.19 ~ 07.14
 - **평가:** 재고인식 정확도 40점 + 처리속도(RTF) 20점 + 정성평가·발표 40점
-- **결과:** **Count F1 100% / Order F1 100% / Time F1 100%, RTF ≈ 0.76** — YOLOv7 파이프라인과, 완전히 다른 아키텍처(RF-DETR + SAM2)로 각각 독립적으로 재현
+- **성능:** **Count F1 100% / Order F1 100% / Time F1 100%, RTF ≈ 0.76** — YOLOv7 파이프라인과, 완전히 다른 아키텍처(RF-DETR + SAM2)로 각각 독립적으로 재현
 - **코드:** [GangHeeJo/REDRED](https://github.com/GangHeeJo/REDRED)
 
 ## 채점 체계부터 만들기

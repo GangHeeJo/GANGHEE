@@ -9,7 +9,6 @@ tags: [android, llm, in-vehicle, competition]
 
 - **기간:** 2026.10 ~ 11.15 접수
 - **산출물:** 기획서 3쪽, Android 프로젝트, 시연 영상
-- **결과:** 출품, 탈락
 
 ## 아이디어
 

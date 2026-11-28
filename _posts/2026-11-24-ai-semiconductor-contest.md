@@ -1,12 +1,11 @@
 ---
-title: AI 반도체 회로 설계 경진대회 — 산학협력상(Cadence)
+title: AI 반도체 회로 설계 경진대회 — 이벤트 카메라 월드 지도 칩
 date: 2026-11-24 18:00:00 +0900
 categories: [Projects, Chip Design]
-tags: [rtl, asic, place-and-route, event-camera, award]
-pin: true
+tags: [rtl, asic, place-and-route, event-camera]
 ---
 
-**2026 전국 대학생 AI 반도체 회로 설계 경진대회 Digital 부문 산학협력상(Cadence)** 을 받았습니다. 3인 팀(본인 외 2명)으로 참가했습니다.
+2026 전국 대학생 AI 반도체 회로 설계 경진대회 Digital 부문에 3인 팀(본인 외 2명)으로 참가했습니다.
 
 - **코드:** [GangHeeJo/AI-SEMI](https://github.com/GangHeeJo/AI-SEMI)
 

@@ -1,7 +1,7 @@
 ---
 title: "Pure Pursuit 위의 강화학습: 속도 배율만 배우기"
 date: 2026-09-25 18:00:00 +0900
-categories: [Projects, Autonomous Driving]
+categories: [Projects, Reinforcement Learning]
 tags: [reinforcement-learning, ppo, pure-pursuit, residual-policy, f1tenth, sim-to-real]
 math: true
 image:

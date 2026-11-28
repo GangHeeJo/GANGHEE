@@ -1,0 +1,21 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* 대표 이미지(글 상단·목록 카드): 가로로 긴 그림이 잘리지 않게 자르지 않고 맞춰 넣는다 */
+.preview-img img {
+  object-fit: contain;
+  background: #fff;
+}

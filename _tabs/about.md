@@ -23,4 +23,5 @@ order: 4
 | 로봇 | Pick-and-Place 로봇 대회 |
 | 자율주행 | F1TENTH 자율주행 레이싱 동아리 |
 | 강화학습 | Pure Pursuit 위의 속도 residual RL |
+| 강화학습 | 라이다만 보는 PPO 레이싱 (직접 구현, model soup, 평가 설계) |
 | FPGA | ECHO — 파티클 필터 센서모델 가속기 |

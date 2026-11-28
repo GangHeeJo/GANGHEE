@@ -4,5 +4,29 @@ icon: fas fa-info-circle
 order: 4
 ---
 
-> Add Markdown syntax content to file `_tabs/about.md`{: .filepath } and it will show up on this page.
-{: .prompt-tip }
+로보틱스, 자율주행, AI 시스템을 만들며 겪은 시행착오와 결과를 정리하는 곳입니다.
+
+## 일하는 방식
+
+프로젝트마다 공통으로 붙잡는 질문은 **"이 결과를 얼마나 믿을 수 있는가"** 입니다.
+
+- 공식 채점 기준이 불분명하면 채점 체계부터 직접 만들고 (무인판매대 상품인식)
+- 실패를 기록하고 분류하는 도구를 만들고 (RoboMemory, YardPilot)
+- 정답이 없으면 정답 대용을 세워 그것부터 검증하고 (AI 반도체 칩 설계)
+- 하드웨어는 참조 모델과 비트 단위로 맞춰 봅니다 (ECHO)
+
+"왜 안 됐는지"를 원인까지 파고들고, 한계는 숨기지 않고 함께 적습니다.
+
+## 프로젝트
+
+| 분야 | 프로젝트 | 결과 |
+|---|---|---|
+| 반도체 설계 | AI 반도체 회로 설계 경진대회 (Digital) | 산학협력상(Cadence) |
+| 컴퓨터 비전 | 무인판매대 상품인식 경진대회 | Count/Order/Time F1 100% |
+| 로봇 | Pick-and-Place 로봇 대회 | 실차 구동 |
+| 자율주행 | F1TENTH 자율주행 레이싱 동아리 | IFAC RoboRacer 2026 준비 |
+| 자율주행 | 소형 자율주행차 연구참여 | 진행 중 |
+| FPGA | ECHO — 파티클 필터 센서모델 가속기 | 합성·배치배선까지 |
+| 멀티모달 AI | 비디오 프레임 시간순 복원 (Kaggle) | 리더보드 0.897 |
+| AI 도구 | RoboMemory · YardPilot 등 | 동작하는 프로토타입 |
+| 앱 | 차량용 앱 개발 공모전 | 출품 |

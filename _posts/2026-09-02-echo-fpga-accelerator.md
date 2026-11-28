@@ -5,8 +5,8 @@ categories: [Projects, FPGA]
 tags: [fpga, verilog, vivado, particle-filter, mcl, cordic, cocotb]
 math: true
 image:
-  path: /assets/img/posts/echo/pipeline.png
-  alt: ECHO 처리 흐름 — 입력, CORDIC, EDT 레이마칭, 센서 테이블, log 누적
+  path: /assets/img/posts/echo/venn.png
+  alt: ECHO — 로보틱스, FPGA 설계, 고정소수점 알고리즘의 교집합
 ---
 
 자율주행 레이싱 차는 파티클 필터(MCL)로 자기 위치를 추정합니다. 지도 위에 위치 후보(파티클)를 수백 개 뿌려 두고, 각 후보 위치에서 라이다가 **봤어야 할 거리**와 **실제로 본 거리**를 비교해 그 후보가 얼마나 그럴듯한지 점수를 매깁니다. 이 점수 계산이 위치추정에서 가장 무거운 부분입니다.
@@ -17,9 +17,6 @@ ECHO는 이 계산 전체를 FPGA 하드웨어로 옮기는 개인 프로젝트�
 - **도구:** Verilog, Icarus Verilog, cocotb, Vivado 2024.1
 - **타깃:** Artix-7 `xc7a35t` (LUT 20,800개, BRAM 50개, DSP 90개), 보드 없이 합성·배치배선까지
 - **기준 규모:** 실제 ZERO 위치추정과 같은 파티클 500개 × 라이다 60빔
-
-![로보틱스, FPGA 설계, 고정소수점 알고리즘의 교집합](/assets/img/posts/echo/venn.png){: width="420" }
-_ECHO가 걸쳐 있는 세 분야. 각 교집합이 이 글의 절 하나씩에 해당합니다._
 
 ## 1. 센서모델
 
@@ -36,7 +33,10 @@ _왼쪽: 관측 거리 r과 기대 거리 d에 대한 로그 확률 테이블. �
 
 ## 2. 곱셈기 없는 설계
 
-FPGA에서 곱셈기(DSP)는 수가 적고 비싼 자원입니다. 그래서 계산 전체를 곱셈 없이 만드는 것을 설계 원칙으로 삼았습니다.
+FPGA에서 곱셈기(DSP)는 수가 적고 비싼 자원입니다. 그래서 계산 전체를 곱셈 없이 만드는 것을 설계 원칙으로 삼았습니다. 전체 흐름은 다음과 같습니다.
+
+![ECHO 처리 흐름](/assets/img/posts/echo/pipeline.png)
+_파티클 위치와 라이다 스캔을 받아, CORDIC으로 빔 방향을 구하고, EDT 레이마칭으로 기대 거리를 찾고, 센서 테이블에서 꺼낸 로그 확률을 더해 파티클 점수를 만듭니다. 이 구간 전체를 곱셈기 없이 시프트·룩업·덧셈만으로 처리합니다._
 
 **로그 영역 누적.** 확률을 로그로 저장하면 곱이 합이 되므로, 빔마다 테이블에서 꺼낸 값을 더하기만 하면 됩니다. 테이블 주소 $r \cdot 301 + d$도 시프트와 덧셈만으로 계산합니다.
 
